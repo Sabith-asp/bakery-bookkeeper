@@ -274,7 +274,7 @@ export interface StockTransactionFormData {
 }
 
 export type TaskPriority = 'High' | 'Medium' | 'Low';
-export type TaskStatus = 'Pending' | 'InProgress' | 'Completed';
+export type TaskStatus = 'Pending' | 'InProgress' | 'Paused' | 'Completed';
 export type TaskVisibility = 'Personal' | 'Organisation';
 export type TaskActivityType =
   | 'Created' | 'StatusChanged' | 'Completed' | 'DateMoved'

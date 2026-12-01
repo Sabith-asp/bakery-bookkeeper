@@ -24,6 +24,7 @@ const PRIORITY_COLORS: Record<string, string> = {
 const COLUMNS: { status: TaskStatus; label: string; dot: string }[] = [
   { status: "Pending", label: "Pending", dot: "bg-muted-foreground/50" },
   { status: "InProgress", label: "In Progress", dot: "bg-blue-500" },
+  { status: "Paused", label: "Paused", dot: "bg-amber-500" },
   { status: "Completed", label: "Completed", dot: "bg-primary" },
 ];
 
@@ -170,7 +171,7 @@ export default function TaskBoard({
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
     >
-      <div className="flex gap-2.5 overflow-x-auto -mx-4 px-4 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:overflow-visible">
+      <div className="flex gap-2.5 overflow-x-auto -mx-4 px-4 pb-1 md:mx-0 md:px-0 md:grid md:grid-cols-4 md:overflow-visible">
         {COLUMNS.map((col) => {
           const ids = containers[col.status] ?? [];
           return (
